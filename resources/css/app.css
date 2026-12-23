@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.{ts,tsx,js,jsx}';
+
+@theme {
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --color-void: #05070D;
+    --color-surface: #0B101D;
+    --color-elevated: #11182B;
+    --color-neon-cyan: #22D3EE;
+    --color-neon-violet: #8B5CF6;
+    --color-neon-emerald: #34D399;
+}
+
+:root {
+    --bg-void: #05070D;
+    --bg-surface: #0B101D;
+    --bg-elevated: #11182B;
+    --accent-cyan: #22D3EE;
+    --accent-violet: #8B5CF6;
+    --accent-emerald: #34D399;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+}
+
+html {
+    background-color: var(--bg-void);
+    color: #E2E8F0;
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-void);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.glass-panel {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.72) 0%, rgba(9, 13, 24, 0.88) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.aurora-orb {
+    position: fixed;
+    border-radius: 9999px;
+    filter: blur(115px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.2;
+    animation: floatOrb 20s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrb {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(32px, -24px, 0) scale(1.07); }
+    100% { transform: translate3d(-24px, 28px, 0) scale(0.95); }
+}
+
+@keyframes shimmerSweep {
+    0% { transform: translateX(-140%) skewX(-22deg); }
+    100% { transform: translateX(260%) skewX(-22deg); }
+}
+
+.splash-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    width: 45%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.08) 25%,
+        rgba(255, 255, 255, 0.65) 50%,
+        rgba(34, 211, 238, 0.35) 65%,
+        transparent 100%
+    );
+    animation: shimmerSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.45s 2;
+    pointer-events: none;
+}
+
+.marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+
+.marquee-pill {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.typewriter-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.15em;
+    background: #22D3EE;
+    margin-left: 3px;
+    vertical-align: middle;
+    animation: cursorBlink 0.85s steps(1) infinite;
+}
+
+@keyframes cursorBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #05070D; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.24); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.5); }
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .aurora-orb,
+    .typewriter-cursor,
+    .splash-shimmer::after {
+        animation: none !important;
+    }
+}
+
+/* ATS-Friendly CV Print Layout */
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #111827 !important;
+    }
+    body * {
+        visibility: hidden;
+    }
+    #cv-printable-area,
+    #cv-printable-area * {
+        visibility: visible !important;
+    }
+    #cv-printable-area {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 20px 28px !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        box-shadow: none !important;
+        border: none !important;
+        overflow: visible !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+}
