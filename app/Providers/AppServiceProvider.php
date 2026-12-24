@@ -21,9 +21,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Only force HTTPS when explicitly enabled in production.
-        // Never force HTTPS on local/testing so php artisan serve and .test domains work cleanly over HTTP.
-        if ($this->app->isProduction() && (bool) config('app.force_https', false)) {
+        // Force HTTPS in production or when behind an HTTPS-terminating reverse proxy.
+        // Keep local/testing HTTP intact for php artisan serve and .test domains.
+        if (
+            $this->app->environment('production')
+            || (! $this->app->runningInConsole() && request()->header('X-Forwarded-Proto') === 'https')
+        ) {
             URL::forceScheme('https');
         }
 

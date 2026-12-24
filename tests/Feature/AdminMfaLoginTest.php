@@ -278,4 +278,43 @@ class AdminMfaLoginTest extends TestCase
         $this->assertSame('3fa', $admin->fresh()->mfa_mode);
         $this->assertFalse($admin->fresh()->hasTotpEnabled());
     }
+
+    public function test_3fa_login_flow_works_with_cookie_session_driver(): void
+    {
+        Mail::fake();
+        config(['session.driver' => 'cookie']);
+
+        $admin = $this->createAdmin([
+            'mfa_mode' => '3fa',
+            'security_pin_hash' => Hash::make('445566'),
+        ]);
+
+        $this->post('/admin/login', [
+            'email' => $admin->email,
+            'password' => 'SecretPass123!',
+        ])->assertRedirect('/admin/verify');
+
+        $this->assertGuest();
+
+        $capturedOtp = null;
+        Mail::assertSent(AdminLoginOtpMail::class, function (AdminLoginOtpMail $mail) use (&$capturedOtp) {
+            $capturedOtp = $mail->otpCode;
+
+            return true;
+        });
+
+        $this->assertNotNull($capturedOtp);
+
+        $this->post('/admin/verify/otp', ['code' => $capturedOtp])
+            ->assertRedirect('/admin/verify');
+
+        $this->assertGuest();
+
+        $this->post('/admin/verify/factor', [
+            'method' => 'pin',
+            'code' => '445566',
+        ])->assertRedirect('/admin');
+
+        $this->assertAuthenticatedAs($admin);
+    }
 }

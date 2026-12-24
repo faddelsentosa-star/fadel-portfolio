@@ -16,12 +16,20 @@ class ProjectPdfController extends Controller
         $owner = config('portfolio.owner', []);
         $avatarDataUri = $photoService->getLocalDataUri();
 
+        $tempDir = sys_get_temp_dir();
+
         $pdf = Pdf::loadView('pdf.project-case-study', [
             'project' => $project,
             'owner' => $owner,
             'avatarDataUri' => $avatarDataUri,
             'generatedAt' => now()->timezone('Asia/Jakarta')->format('d M Y, H:i').' WIB',
-        ])->setPaper('a4', 'portrait');
+        ])
+            ->setOption([
+                'tempDir' => $tempDir,
+                'fontDir' => $tempDir,
+                'fontCache' => $tempDir,
+            ])
+            ->setPaper('a4', 'portrait');
 
         $filename = 'Studi-Kasus-'.$project->slug.'.pdf';
 
