@@ -103,7 +103,7 @@ export default function Skills() {
                                                     <motion.div
                                                         initial={{ width: 0 }}
                                                         whileInView={{ width: `${skill.level}%` }}
-                                                        viewport={{ once: true, amount: 0.3 }}
+                                                        viewport={{ once: true, amount: 'some' }}
                                                         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
                                                         className={`h-full rounded-full bg-gradient-to-r ${group.gradient}`}
                                                     />
@@ -163,7 +163,7 @@ export default function Skills() {
                                     <motion.div
                                         initial={{ width: 0 }}
                                         whileInView={{ width: `${lang.level}%` }}
-                                        viewport={{ once: true, amount: 0.3 }}
+                                        viewport={{ once: true, amount: 'some' }}
                                         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                                         className={`h-full rounded-full bg-gradient-to-r ${lang.bar}`}
                                     />

@@ -3,16 +3,17 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { useUi } from '@/Contexts/UiContext';
 
-let hasCheckedInitialLoad = false;
-
 export const SplashScreen: React.FC = () => {
     const { splashKey } = useUi();
     const [visible, setVisible] = useState(false);
     const [progress, setProgress] = useState(0);
     const rafRef = useRef<number>(0);
+    const finishTimerRef = useRef<number>(0);
+    const initialCheckDoneRef = useRef(false);
 
     const dismiss = useCallback(() => {
         window.cancelAnimationFrame(rafRef.current);
+        window.clearTimeout(finishTimerRef.current);
         try {
             sessionStorage.setItem('fadel_splash_seen', '1');
         } catch {
@@ -25,8 +26,8 @@ export const SplashScreen: React.FC = () => {
         const isManualReplay = splashKey > 0;
         let shouldShow = isManualReplay;
 
-        if (!isManualReplay && !hasCheckedInitialLoad) {
-            hasCheckedInitialLoad = true;
+        if (!isManualReplay && !initialCheckDoneRef.current) {
+            initialCheckDoneRef.current = true;
             try {
                 const navEntries = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
                 const isReload = navEntries.length > 0 && navEntries[0].type === 'reload';
@@ -44,25 +45,30 @@ export const SplashScreen: React.FC = () => {
 
         const durationMs = 2200;
         const startedAt = performance.now();
+        let cancelled = false;
 
         const tick = (now: number) => {
+            if (cancelled) return;
             const elapsed = now - startedAt;
             const ratio = Math.min(1, elapsed / durationMs);
-            // Smooth ease-out progress feel
             const eased = 1 - Math.pow(1 - ratio, 2.2);
             setProgress(Math.round(eased * 100));
 
             if (ratio < 1) {
                 rafRef.current = window.requestAnimationFrame(tick);
             } else {
-                window.setTimeout(() => dismiss(), 140);
+                finishTimerRef.current = window.setTimeout(() => {
+                    if (!cancelled) dismiss();
+                }, 140);
             }
         };
 
         rafRef.current = window.requestAnimationFrame(tick);
 
         return () => {
+            cancelled = true;
             window.cancelAnimationFrame(rafRef.current);
+            window.clearTimeout(finishTimerRef.current);
         };
     }, [splashKey, dismiss]);
 
@@ -103,7 +109,6 @@ export const SplashScreen: React.FC = () => {
 
                     {/* Center Brand Animation */}
                     <div className="relative z-10 flex flex-col items-center gap-7 px-6">
-                        {/* Hexagonal FS Monogram with Elastic Bounce-Pop + Shimmer Sweep */}
                         <motion.div
                             initial={{ scale: 0.3, rotate: -18, opacity: 0 }}
                             animate={{ scale: 1, rotate: 0, opacity: 1 }}
@@ -160,7 +165,6 @@ export const SplashScreen: React.FC = () => {
                             </svg>
                         </motion.div>
 
-                        {/* Letter-spacing reveal for FADEL.DEV */}
                         <div className="text-center space-y-2">
                             <motion.div
                                 initial={{ opacity: 0, letterSpacing: '0.6em', y: 12 }}
@@ -180,7 +184,6 @@ export const SplashScreen: React.FC = () => {
                             </motion.p>
                         </div>
 
-                        {/* Smooth Progress Bar 0% -> 100% */}
                         <motion.div
                             initial={{ opacity: 0, y: 8 }}
                             animate={{ opacity: 1, y: 0 }}

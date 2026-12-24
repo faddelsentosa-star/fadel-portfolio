@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Head } from '@inertiajs/react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Search } from 'lucide-react';
+import { ArrowUpRight, FileDown, Search } from 'lucide-react';
 import { ProjectDetailModal } from '@/Components/ProjectDetailModal';
 import { SpotlightCard } from '@/Components/SpotlightCard';
 import type { Project } from '@/types/portfolio';
@@ -14,10 +14,10 @@ const CATEGORIES = ['All', 'Web Full-Stack', '3D & Visual', 'System/Automation']
 type CategoryFilter = (typeof CATEGORIES)[number];
 
 const badgeStyles: Record<string, string> = {
-    cyan: 'border-cyan-400/30 bg-cyan-500/12 text-cyan-300',
-    violet: 'border-violet-400/30 bg-violet-500/12 text-violet-300',
-    emerald: 'border-emerald-400/30 bg-emerald-500/12 text-emerald-300',
-    amber: 'border-amber-400/30 bg-amber-500/12 text-amber-300',
+    cyan: 'border-cyan-400/30 bg-cyan-500/15 text-cyan-300',
+    violet: 'border-violet-400/30 bg-violet-500/15 text-violet-300',
+    emerald: 'border-emerald-400/30 bg-emerald-500/15 text-emerald-300',
+    amber: 'border-amber-400/30 bg-amber-500/15 text-amber-300',
 };
 
 export default function Projects({ projects }: ProjectsProps) {
@@ -46,13 +46,13 @@ export default function Projects({ projects }: ProjectsProps) {
                 <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                     <div className="space-y-2">
                         <span className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">
-                            Portofolio Karya // MySQL Seeded
+                            Portofolio Karya // Studi Kasus &amp; PDF
                         </span>
                         <h1 className="font-display text-3xl font-bold text-white sm:text-5xl">
                             Semua Proyek
                         </h1>
                         <p className="max-w-2xl text-sm text-slate-400">
-                            Daftar proyek nyata dari database MySQL yang dapat dikelola melalui Admin Mini-Dashboard (`/admin`). Klik kartu untuk melihat detail arsitektur &amp; fitur.
+                            Klik kartu proyek untuk membaca studi kasus lengkap (Masalah, Analisis, Proses, Solusi, Kelebihan &amp; Kekurangan, Dampak) atau unduh versi PDF secara langsung.
                         </p>
                     </div>
 
@@ -122,7 +122,7 @@ export default function Projects({ projects }: ProjectsProps) {
                                                 setSelected(project);
                                             }
                                         }}
-                                        className="group h-full cursor-pointer p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                                        className="group h-full cursor-pointer p-6 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                                     >
                                         <div className="flex h-full flex-col justify-between gap-4">
                                             <div className="space-y-3">
@@ -135,7 +135,7 @@ export default function Projects({ projects }: ProjectsProps) {
                                                         {project.category}
                                                     </span>
                                                     <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-400">
-                                                        {project.year}
+                                                        {project.project_year || project.year}
                                                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-300" />
                                                     </span>
                                                 </div>
@@ -148,15 +148,32 @@ export default function Projects({ projects }: ProjectsProps) {
                                                 </p>
                                             </div>
 
-                                            <div className="flex flex-wrap gap-1.5 pt-2">
-                                                {project.tech_stack.map((tech) => (
-                                                    <span
-                                                        key={tech}
-                                                        className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-slate-300"
-                                                    >
-                                                        {tech}
+                                            <div className="space-y-3 pt-2">
+                                                <div className="flex flex-wrap gap-1.5">
+                                                    {project.tech_stack.map((tech) => (
+                                                        <span
+                                                            key={tech}
+                                                            className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-slate-300"
+                                                        >
+                                                            {tech}
+                                                        </span>
+                                                    ))}
+                                                </div>
+
+                                                <div className="flex items-center justify-between border-t border-white/[0.08] pt-3">
+                                                    <span className="font-mono text-[10px] text-cyan-300 group-hover:underline">
+                                                        Baca Studi Kasus →
                                                     </span>
-                                                ))}
+                                                    <a
+                                                        href={`/projects/${project.slug}/export-pdf`}
+                                                        onClick={(e) => e.stopPropagation()}
+                                                        title={`Unduh PDF Studi Kasus ${project.title}`}
+                                                        className="inline-flex items-center gap-1 rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 font-mono text-[10px] text-cyan-200 transition-colors hover:bg-cyan-500/20"
+                                                    >
+                                                        <FileDown className="h-3 w-3" />
+                                                        <span>PDF</span>
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
                                     </SpotlightCard>

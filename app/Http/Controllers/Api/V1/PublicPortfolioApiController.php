@@ -8,6 +8,7 @@ use App\Http\Resources\V1\ExperienceResource;
 use App\Http\Resources\V1\ProjectResource;
 use App\Models\Experience;
 use App\Models\Project;
+use App\Services\ProfilePhotoService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -15,16 +16,19 @@ class PublicPortfolioApiController extends Controller
 {
     use ApiResponses;
 
-    public function profile(): JsonResponse
+    public function profile(ProfilePhotoService $photoService): JsonResponse
     {
         $owner = config('portfolio.owner', []);
         $languages = config('portfolio.languages', []);
+        $photoInfo = $photoService->resolveInfo();
 
         return $this->successResponse([
             'name' => $owner['name'] ?? 'Muhammad Fadel Sentosa',
             'brand' => $owner['brand'] ?? 'FADEL.DEV',
             'role' => $owner['role'] ?? '',
             'bio' => $owner['bio'] ?? '',
+            'avatar_url' => $photoInfo['avatar_url'],
+            'avatar_source' => $photoInfo['avatar_source'],
             'location' => $owner['location'] ?? '',
             'education' => [
                 'university' => $owner['university'] ?? '',

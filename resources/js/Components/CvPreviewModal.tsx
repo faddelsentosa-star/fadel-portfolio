@@ -1,10 +1,15 @@
 import React from 'react';
+import { usePage } from '@inertiajs/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Printer, X } from 'lucide-react';
+import { ProfileAvatar } from '@/Components/ProfileAvatar';
 import { useUi } from '@/Contexts/UiContext';
+import type { SharedPageProps } from '@/types/portfolio';
 
 export const CvPreviewModal: React.FC = () => {
     const { cvOpen, closeCvModal } = useUi();
+    const { props } = usePage<SharedPageProps>();
+    const avatarUrl = props.profile?.avatar_url;
 
     const handlePrint = () => {
         window.print();
@@ -66,16 +71,24 @@ export const CvPreviewModal: React.FC = () => {
                                 id="cv-printable-area"
                                 className="mx-auto max-w-[760px] rounded-lg bg-white p-6 sm:p-9 text-slate-900 shadow-sm space-y-5 text-[13px] leading-relaxed"
                             >
-                                <header className="border-b-2 border-slate-900 pb-4">
-                                    <h1 className="text-2xl font-bold tracking-tight text-slate-950">
-                                        MUHAMMAD FADEL SENTOSA
-                                    </h1>
-                                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-700 mt-0.5">
-                                        Full-Stack Web Developer • Information Systems Student • 3D &amp; Automation Builder
-                                    </p>
-                                    <p className="mt-2 text-xs text-slate-600">
-                                        Parung, Bogor, Jawa Barat • faddelsentosa@gmail.com • github.com/faddelsentosa-star • IG: @fdlsnts4_
-                                    </p>
+                                <header className="flex items-center justify-between gap-4 border-b-2 border-slate-900 pb-4">
+                                    <div>
+                                        <h1 className="text-2xl font-bold tracking-tight text-slate-950">
+                                            MUHAMMAD FADEL SENTOSA
+                                        </h1>
+                                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-700 mt-0.5">
+                                            Full-Stack Web Developer • Information Systems Student • 3D &amp; Automation Builder
+                                        </p>
+                                        <p className="mt-2 text-xs text-slate-600">
+                                            Parung, Bogor, Jawa Barat • faddelsentosa@gmail.com • github.com/faddelsentosa-star • IG: @fdlsnts4_
+                                        </p>
+                                    </div>
+                                    <ProfileAvatar
+                                        src={avatarUrl}
+                                        alt="Muhammad Fadel Sentosa"
+                                        className="h-20 w-20 shrink-0 rounded-xl border border-slate-300"
+                                        fallbackClassName="text-2xl"
+                                    />
                                 </header>
 
                                 <section>

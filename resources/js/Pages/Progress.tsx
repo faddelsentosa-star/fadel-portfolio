@@ -130,7 +130,7 @@ export default function Progress({ projectCount }: ProgressProps) {
         () => ({
             responsive: true,
             maintainAspectRatio: false,
-            animation: { duration: 650 },
+            animation: { duration: 850, easing: 'easeOutQuart' },
             plugins: {
                 legend: {
                     labels: { color: '#CBD5E1', font: { family: 'JetBrains Mono', size: 11 } },
@@ -186,6 +186,7 @@ export default function Progress({ projectCount }: ProgressProps) {
         () => ({
             responsive: true,
             maintainAspectRatio: false,
+            animation: { duration: 850, easing: 'easeOutQuart' },
             plugins: {
                 legend: {
                     labels: { color: '#CBD5E1', font: { family: 'JetBrains Mono', size: 11 } },
@@ -235,6 +236,7 @@ export default function Progress({ projectCount }: ProgressProps) {
         () => ({
             responsive: true,
             maintainAspectRatio: false,
+            animation: { duration: 850, easing: 'easeOutQuart' },
             plugins: {
                 legend: {
                     labels: { color: '#CBD5E1', font: { family: 'JetBrains Mono', size: 11 } },

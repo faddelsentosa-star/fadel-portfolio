@@ -2,6 +2,7 @@ import '../css/app.css';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp } from '@inertiajs/react';
+import { MotionConfig } from 'framer-motion';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { UiProvider } from '@/Contexts/UiContext';
 import { MainLayout } from '@/Layouts/MainLayout';
@@ -30,9 +31,11 @@ createInertiaApp({
         if (!el) return;
         const root = createRoot(el);
         root.render(
-            <UiProvider>
-                <App {...props} />
-            </UiProvider>
+            <MotionConfig reducedMotion="user">
+                <UiProvider>
+                    <App {...props} />
+                </UiProvider>
+            </MotionConfig>
         );
     },
     progress: {

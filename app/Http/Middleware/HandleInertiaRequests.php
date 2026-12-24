@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\ProfilePhotoService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -17,6 +18,7 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user();
+        $photoInfo = app(ProfilePhotoService::class)->resolveInfo();
 
         return [
             ...parent::share($request),
@@ -26,6 +28,10 @@ class HandleInertiaRequests extends Middleware
                     'name' => $user->name,
                     'email' => $user->email,
                 ] : null,
+            ],
+            'profile' => [
+                'avatar_url' => $photoInfo['avatar_url'],
+                'avatar_source' => $photoInfo['avatar_source'],
             ],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),

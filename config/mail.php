@@ -48,9 +48,12 @@ return [
             'host' => env('MAIL_HOST', '127.0.0.1'),
             'port' => env('MAIL_PORT', 2525),
             'username' => env('MAIL_USERNAME'),
-            'password' => env('MAIL_PASSWORD'),
-            'timeout' => null,
+            'password' => ($rawPassword = preg_replace('/\s+/', '', (string) env('MAIL_PASSWORD', ''))) !== '' ? $rawPassword : null,
+            'timeout' => 15,
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url(env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+            'stream' => (ini_get('openssl.cafile') === '' && is_file('C:\\laragon\\etc\\ssl\\cacert.pem'))
+                ? ['ssl' => ['cafile' => 'C:\\laragon\\etc\\ssl\\cacert.pem']]
+                : [],
         ],
 
         'ses' => [

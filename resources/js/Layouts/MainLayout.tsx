@@ -20,6 +20,10 @@ export const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }
     const pathname = url.split('?')[0] || '/';
 
     useEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }, [pathname]);
+
+    useEffect(() => {
         const msg = props.flash?.success || props.flash?.error;
         const type = props.flash?.error ? 'error' : 'success';
         if (msg && msg !== lastFlashRef.current) {
@@ -56,9 +60,9 @@ export const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }
                 <AnimatePresence mode="wait">
                     <motion.div
                         key={pathname}
-                        initial={{ opacity: 0, y: 14 }}
+                        initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
+                        exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     >
                         {children}

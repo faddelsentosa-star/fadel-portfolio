@@ -7,12 +7,23 @@ export interface Project {
     category: 'Web Full-Stack' | '3D & Visual' | 'System/Automation';
     summary: string;
     description: string;
+    problem_statement?: string | null;
+    analysis?: string | null;
+    development_process?: string | null;
+    solution?: string | null;
+    pros?: string[] | null;
+    cons?: string[] | null;
+    impact?: string[] | null;
     tech_stack: string[];
     highlights: string[];
     role: string | null;
     year: string;
+    project_date?: string | null;
+    project_year?: string | null;
+    duration?: string | null;
     repo_url: string | null;
     demo_url: string | null;
+    pdf_export_url?: string;
     accent_color: AccentColor;
     is_featured: boolean;
     sort_order: number;
@@ -53,6 +64,11 @@ export interface AuthUser {
     email: string;
 }
 
+export interface ProfileInfo {
+    avatar_url: string | null;
+    avatar_source: 'upload' | 'static' | 'initials';
+}
+
 export interface OwnerInfo {
     name: string;
     brand: string;
@@ -73,6 +89,7 @@ export interface SharedPageProps {
     auth: {
         user: AuthUser | null;
     };
+    profile: ProfileInfo;
     flash: {
         success: string | null;
         error: string | null;
