@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { Head } from '@inertiajs/react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Box, Code2, Layout, Server, Sparkles } from 'lucide-react';
+import { AnimatedCounter } from '@/Components/AnimatedCounter';
+import { ScrollReveal } from '@/Components/ScrollReveal';
 import { SpotlightCard } from '@/Components/SpotlightCard';
 import { LANGUAGE_SKILLS, SKILL_GROUPS, type SkillCategory } from '@/data/portfolioData';
 
@@ -56,12 +58,19 @@ export default function Skills() {
                                     role="tab"
                                     aria-selected={active}
                                     onClick={() => setActiveFilter(cat)}
-                                    className={`rounded-xl px-3.5 py-2 font-mono text-xs transition-all ${
+                                    className={`relative rounded-xl px-3.5 py-2 font-mono text-xs transition-colors ${
                                         active
-                                            ? 'bg-cyan-400 font-bold text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.3)]'
+                                            ? 'font-bold text-slate-950'
                                             : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]'
                                     }`}
                                 >
+                                    {active && (
+                                        <motion.span
+                                            layoutId="skillFilterPill"
+                                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                                            className="absolute inset-0 -z-10 rounded-xl bg-cyan-400 shadow-[0_0_16px_rgba(34,211,238,0.3)]"
+                                        />
+                                    )}
                                     {cat}
                                 </button>
                             );
@@ -71,10 +80,19 @@ export default function Skills() {
 
                 {/* Technical Skill Categories Grid */}
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                    {visibleGroups.map((group) => {
+                    <AnimatePresence mode="popLayout">
+                    {visibleGroups.map((group, groupIdx) => {
                         const Icon = iconMap[group.category];
                         return (
-                            <SpotlightCard key={group.category} accent={group.accent} className="p-6 sm:p-7">
+                            <motion.div
+                                key={group.category}
+                                layout
+                                initial={{ opacity: 0, y: 16 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, scale: 0.96 }}
+                                transition={{ duration: 0.3, delay: Math.min(groupIdx * 0.05, 0.2) }}
+                            >
+                            <SpotlightCard accent={group.accent} className="h-full p-6 sm:p-7 transition-transform duration-300 hover:-translate-y-1">
                                 <div className="space-y-5">
                                     <div className="flex items-start gap-3">
                                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-cyan-300">
@@ -96,7 +114,7 @@ export default function Skills() {
                                                         {skill.name}
                                                     </span>
                                                     <span className="font-mono text-cyan-300 tabular-nums">
-                                                        {skill.level}%
+                                                        <AnimatedCounter target={skill.level} suffix="%" />
                                                     </span>
                                                 </div>
                                                 <div className="h-2 overflow-hidden rounded-full bg-white/[0.08]">
@@ -116,11 +134,14 @@ export default function Skills() {
                                     </div>
                                 </div>
                             </SpotlightCard>
+                            </motion.div>
                         );
                     })}
+                    </AnimatePresence>
                 </div>
 
                 {/* Dedicated Honest Language Section */}
+                <ScrollReveal>
                 <section className="glass-panel rounded-3xl border border-cyan-400/25 p-7 sm:p-9 space-y-6">
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                         <div>
@@ -138,10 +159,14 @@ export default function Skills() {
                     </div>
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-                        {LANGUAGE_SKILLS.map((lang) => (
-                            <div
+                        {LANGUAGE_SKILLS.map((lang, langIdx) => (
+                            <motion.div
                                 key={lang.code}
-                                className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+                                initial={{ opacity: 0, y: 14 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 'some' }}
+                                transition={{ duration: 0.35, delay: langIdx * 0.08 }}
+                                className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-transform duration-300 hover:-translate-y-1 hover:border-cyan-400/30"
                             >
                                 <div className="flex items-center justify-between gap-2">
                                     <div className="flex items-center gap-2.5">
@@ -155,7 +180,7 @@ export default function Skills() {
                                         </h3>
                                     </div>
                                     <span className={`font-mono text-lg font-bold tabular-nums ${lang.textColor}`}>
-                                        {lang.level}%
+                                        <AnimatedCounter target={lang.level} suffix="%" />
                                     </span>
                                 </div>
 
@@ -175,10 +200,11 @@ export default function Skills() {
                                 <p className="text-xs leading-relaxed text-slate-400">
                                     {lang.description}
                                 </p>
-                            </div>
+                            </motion.div>
                         ))}
                     </div>
                 </section>
+                </ScrollReveal>
             </div>
         </>
     );

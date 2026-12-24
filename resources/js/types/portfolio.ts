@@ -64,6 +64,18 @@ export interface AuthUser {
     email: string;
 }
 
+export interface AdminMfaStatus {
+    mfa_mode: '2fa' | '3fa';
+    totp_enabled: boolean;
+    is_default_pin: boolean;
+    recovery_codes_count: number;
+    pending_totp: {
+        secret: string;
+        qr_svg: string;
+    } | null;
+    fresh_recovery_codes: string[] | null;
+}
+
 export interface ProfileInfo {
     avatar_url: string | null;
     avatar_source: 'upload' | 'static' | 'initials';

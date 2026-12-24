@@ -12,6 +12,7 @@ import {
     Sparkles,
     Target,
 } from 'lucide-react';
+import { AnimatedCounter } from '@/Components/AnimatedCounter';
 import { CyberCore3D } from '@/Components/CyberCore3D';
 import { GithubHeatmap } from '@/Components/GithubHeatmap';
 import { ProfileAvatar } from '@/Components/ProfileAvatar';
@@ -183,11 +184,15 @@ export default function Home({ featuredProjects, featuredExperiences, stats }: H
                         {/* Quick Stats Row */}
                         <div className="grid grid-cols-3 gap-3 pt-2 max-w-md">
                             <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5 transition-colors hover:border-cyan-400/30">
-                                <p className="font-display text-xl font-bold text-white">{stats.projectCount}</p>
+                                <p className="font-display text-xl font-bold text-white">
+                                    <AnimatedCounter target={stats.projectCount} />
+                                </p>
                                 <p className="font-mono text-[10px] text-slate-400">Proyek DB</p>
                             </div>
                             <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5 transition-colors hover:border-violet-400/30">
-                                <p className="font-display text-xl font-bold text-white">{stats.techCount}+</p>
+                                <p className="font-display text-xl font-bold text-white">
+                                    <AnimatedCounter target={stats.techCount} suffix="+" />
+                                </p>
                                 <p className="font-mono text-[10px] text-slate-400">Tech Stack</p>
                             </div>
                             <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5 transition-colors hover:border-emerald-400/30">

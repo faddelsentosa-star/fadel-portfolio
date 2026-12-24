@@ -11,17 +11,20 @@ import {
     MailOpen,
     Pencil,
     Plus,
+    ShieldCheck,
     Trash2,
     Upload,
     X,
 } from 'lucide-react';
+import { AdminSecurityPanel } from '@/Components/AdminSecurityPanel';
 import { ProfileAvatar } from '@/Components/ProfileAvatar';
-import type { AccentColor, ContactMessage, ProfileInfo, Project } from '@/types/portfolio';
+import type { AccentColor, AdminMfaStatus, ContactMessage, ProfileInfo, Project } from '@/types/portfolio';
 
 interface AdminDashboardProps {
     projects: Project[];
     messages: ContactMessage[];
     profilePhoto: ProfileInfo;
+    mfa: AdminMfaStatus;
     stats: {
         totalProjects: number;
         featuredProjects: number;
@@ -34,9 +37,10 @@ export default function AdminDashboard({
     projects,
     messages,
     profilePhoto,
+    mfa,
     stats,
 }: AdminDashboardProps) {
-    const [tab, setTab] = useState<'projects' | 'messages'>('projects');
+    const [tab, setTab] = useState<'projects' | 'messages' | 'security'>('projects');
     const [modalOpen, setModalOpen] = useState(false);
     const [editing, setEditing] = useState<Project | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -405,6 +409,24 @@ export default function AdminDashboard({
                             <Mail className="h-3.5 w-3.5" />
                             <span>Pesan Masuk ({messages.length})</span>
                         </button>
+                        <button
+                            type="button"
+                            onClick={() => setTab('security')}
+                            className={`relative inline-flex items-center gap-2 rounded-xl px-4 py-2 font-mono text-xs ${
+                                tab === 'security'
+                                    ? 'bg-cyan-400 font-bold text-slate-950'
+                                    : 'border border-white/10 bg-white/[0.04] text-slate-300'
+                            }`}
+                        >
+                            <ShieldCheck className="h-3.5 w-3.5" />
+                            <span>Keamanan &amp; MFA ({mfa.mfa_mode.toUpperCase()})</span>
+                            {mfa.is_default_pin && (
+                                <span
+                                    title="PIN default aktif"
+                                    className="h-2 w-2 rounded-full bg-amber-400 animate-pulse"
+                                />
+                            )}
+                        </button>
                     </div>
 
                     {tab === 'projects' && (
@@ -420,7 +442,9 @@ export default function AdminDashboard({
                 </div>
 
                 {/* Projects Table */}
-                {tab === 'projects' ? (
+                {tab === 'security' ? (
+                    <AdminSecurityPanel mfa={mfa} />
+                ) : tab === 'projects' ? (
                     <div className="glass-panel overflow-x-auto rounded-2xl">
                         <table className="w-full min-w-[740px] text-left text-xs">
                             <thead className="border-b border-white/10 font-mono text-[11px] uppercase text-slate-400">

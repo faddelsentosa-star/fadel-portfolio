@@ -79,12 +79,19 @@ export default function Projects({ projects }: ProjectsProps) {
                                 role="tab"
                                 aria-selected={active}
                                 onClick={() => setActiveCat(cat)}
-                                className={`rounded-xl px-4 py-2 font-mono text-xs transition-all ${
+                                className={`relative rounded-xl px-4 py-2 font-mono text-xs transition-colors ${
                                     active
-                                        ? 'bg-cyan-400 font-bold text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.3)]'
+                                        ? 'font-bold text-slate-950'
                                         : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]'
                                 }`}
                             >
+                                {active && (
+                                    <motion.span
+                                        layoutId="projectCategoryPill"
+                                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                                        className="absolute inset-0 -z-10 rounded-xl bg-cyan-400 shadow-[0_0_16px_rgba(34,211,238,0.3)]"
+                                    />
+                                )}
                                 {cat}
                             </button>
                         );
@@ -102,14 +109,18 @@ export default function Projects({ projects }: ProjectsProps) {
                 ) : (
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                         <AnimatePresence mode="popLayout">
-                            {filtered.map((project) => (
+                            {filtered.map((project, idx) => (
                                 <motion.div
                                     key={project.id}
                                     layout
-                                    initial={{ opacity: 0, scale: 0.96 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.96 }}
-                                    transition={{ duration: 0.25 }}
+                                    initial={{ opacity: 0, scale: 0.95, y: 14 }}
+                                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                                    exit={{ opacity: 0, scale: 0.95, y: -10 }}
+                                    transition={{
+                                        duration: 0.28,
+                                        delay: Math.min(idx * 0.04, 0.24),
+                                        ease: [0.22, 1, 0.36, 1],
+                                    }}
                                 >
                                     <SpotlightCard
                                         accent={project.accent_color || 'cyan'}

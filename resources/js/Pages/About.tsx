@@ -10,6 +10,7 @@ import {
     MapPin,
     Workflow,
 } from 'lucide-react';
+import { AnimatedCounter } from '@/Components/AnimatedCounter';
 import { ProfileAvatar } from '@/Components/ProfileAvatar';
 import { ScrollReveal } from '@/Components/ScrollReveal';
 import { SpotlightCard } from '@/Components/SpotlightCard';
@@ -105,13 +106,13 @@ export default function About({ projectCount, experienceCount }: AboutProps) {
                                 <div className="grid grid-cols-2 gap-3 pt-1">
                                     <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
                                         <p className="font-display text-2xl font-bold text-cyan-300">
-                                            {projectCount}
+                                            <AnimatedCounter target={projectCount} />
                                         </p>
                                         <p className="font-mono text-[10px] text-slate-400">Proyek Tercatat</p>
                                     </div>
                                     <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center">
                                         <p className="font-display text-2xl font-bold text-violet-300">
-                                            {experienceCount}
+                                            <AnimatedCounter target={experienceCount} />
                                         </p>
                                         <p className="font-mono text-[10px] text-slate-400">Jejak Pengalaman</p>
                                     </div>
@@ -186,7 +187,7 @@ export default function About({ projectCount, experienceCount }: AboutProps) {
                                                     {lang.name}
                                                 </span>
                                                 <span className={`font-mono text-sm font-bold ${lang.textColor}`}>
-                                                    {lang.level}%
+                                                    <AnimatedCounter target={lang.level} suffix="%" />
                                                 </span>
                                             </div>
                                             <p className="text-[11px] text-slate-400">{lang.status}</p>

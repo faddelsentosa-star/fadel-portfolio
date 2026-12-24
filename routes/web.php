@@ -22,16 +22,35 @@ Route::post('/kontak', [ContactController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('contact.store');
 
-// Admin Mini-Dashboard Auth & CRUD
+// Admin Mini-Dashboard Auth, MFA & CRUD
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AdminAuthController::class, 'login'])
         ->middleware('throttle:6,1')
         ->name('login.submit');
 
+    Route::get('/verify', [AdminAuthController::class, 'showVerify'])->name('verify.show');
+    Route::post('/verify/otp', [AdminAuthController::class, 'verifyOtp'])
+        ->middleware('throttle:10,1')
+        ->name('verify.otp');
+    Route::post('/verify/otp/resend', [AdminAuthController::class, 'resendOtp'])
+        ->middleware('throttle:3,1')
+        ->name('verify.otp.resend');
+    Route::post('/verify/factor', [AdminAuthController::class, 'verifyFactor'])
+        ->middleware('throttle:10,1')
+        ->name('verify.factor');
+    Route::post('/verify/cancel', [AdminAuthController::class, 'cancelVerify'])->name('verify.cancel');
+
     Route::middleware('auth')->group(function () {
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+        Route::patch('/security/mfa-mode', [AdminDashboardController::class, 'updateMfaMode'])->name('security.mfa-mode');
+        Route::patch('/security/pin', [AdminDashboardController::class, 'updateSecurityPin'])->name('security.pin');
+        Route::post('/security/totp/setup', [AdminDashboardController::class, 'startTotpSetup'])->name('security.totp.setup');
+        Route::post('/security/totp/confirm', [AdminDashboardController::class, 'confirmTotpSetup'])->name('security.totp.confirm');
+        Route::post('/security/totp/cancel', [AdminDashboardController::class, 'cancelTotpSetup'])->name('security.totp.cancel');
+        Route::delete('/security/totp', [AdminDashboardController::class, 'disableTotp'])->name('security.totp.disable');
 
         Route::post('/profile-photo', [AdminDashboardController::class, 'updateProfilePhoto'])->name('profile-photo.update');
         Route::delete('/profile-photo', [AdminDashboardController::class, 'destroyProfilePhoto'])->name('profile-photo.destroy');

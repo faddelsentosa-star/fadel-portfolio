@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
+import { motion } from 'framer-motion';
 import {
     Check,
     Clock,
@@ -12,6 +13,7 @@ import {
     Shield,
 } from 'lucide-react';
 import { GithubIcon, InstagramIcon } from '@/Components/BrandIcons';
+import { ScrollReveal } from '@/Components/ScrollReveal';
 import { useUi } from '@/Contexts/UiContext';
 import type { SharedPageProps } from '@/types/portfolio';
 
@@ -128,7 +130,7 @@ export const Footer: React.FC = () => {
         <footer className="no-print relative z-10 mt-20 border-t border-white/[0.08] bg-[#060913]/90 backdrop-blur-2xl">
             <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8">
                 {/* Brand & Real-Time WIB Clock */}
-                <div className="space-y-5 lg:col-span-4">
+                <ScrollReveal delay={0.02} className="space-y-5 lg:col-span-4">
                     <div className="flex items-center gap-2.5">
                         <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/40 bg-gradient-to-br from-cyan-400/20 to-violet-500/25">
                             <span className="font-display text-xs font-bold text-cyan-300">FS</span>
@@ -154,10 +156,10 @@ export const Footer: React.FC = () => {
                         </span>
                         <span>Open to Work &amp; Collaboration</span>
                     </div>
-                </div>
+                </ScrollReveal>
 
                 {/* Quick Navigation & Neon Social Icons */}
-                <div className="space-y-6 lg:col-span-4">
+                <ScrollReveal delay={0.08} className="space-y-6 lg:col-span-4">
                     <div>
                         <h3 className="mb-3 font-display text-xs font-bold uppercase tracking-[0.18em] text-white">
                             Navigasi Cepat
@@ -256,10 +258,10 @@ export const Footer: React.FC = () => {
                             </button>
                         </div>
                     </div>
-                </div>
+                </ScrollReveal>
 
                 {/* Embedded Quick Message Form -> POST /api/messages */}
-                <div className="lg:col-span-4">
+                <ScrollReveal delay={0.14} className="lg:col-span-4">
                     <form
                         onSubmit={handleFooterSubmit}
                         className="glass-panel space-y-3 rounded-2xl p-5"
@@ -314,10 +316,12 @@ export const Footer: React.FC = () => {
                             </p>
                         )}
 
-                        <button
+                        <motion.button
                             type="submit"
+                            whileHover={{ scale: 1.015 }}
+                            whileTap={{ scale: 0.97 }}
                             disabled={submitting}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 py-2.5 text-xs font-bold text-slate-950 transition-all hover:opacity-95 active:scale-[0.98] disabled:opacity-60"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 py-2.5 text-xs font-bold text-slate-950 transition-opacity hover:opacity-95 disabled:opacity-60"
                         >
                             {submitting ? (
                                 <>
@@ -330,9 +334,9 @@ export const Footer: React.FC = () => {
                                     <Send className="h-3.5 w-3.5" />
                                 </>
                             )}
-                        </button>
+                        </motion.button>
                     </form>
-                </div>
+                </ScrollReveal>
             </div>
 
             <div className="border-t border-white/[0.06] px-4 py-5 text-center font-mono text-[11px] text-slate-500">

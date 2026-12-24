@@ -234,6 +234,30 @@ Admin Mini-Dashboard: `http://127.0.0.1:8000/admin/login`
 
 ---
 
+### 5. Keamanan Login Admin 2FA / 3FA (MFA) & Voice-Enabled AI Chat
+
+#### Autentikasi Admin Bertahap (`/admin/login` → `/admin/verify`)
+- **Langkah 1 (`POST /admin/login`):** Validasi email & password (rate-limited) **tanpa** langsung membuka sesi login. Sistem menyimpan pending challenge di session dan mengirim OTP 6 digit (berlaku 5 menit, maksimal 5 percobaan, cooldown kirim ulang 60 detik) via `App\Mail\AdminLoginOtpMail` (`[FADEL.DEV] Kode Verifikasi Login Admin`).
+  - *Fallback aman lokal:* Jika SMTP gagal saat `APP_ENV=local`, kode OTP hanya dicatat ke `storage/logs/laravel.log` (tidak pernah ditampilkan di browser UI).
+- **Langkah 2 (`/admin/verify` — Email OTP):** Input 6 digit dengan auto-focus & paste support. Jika mode aktif **`2fa`**, login langsung selesai. Jika **`3fa`**, lanjut ke Langkah 3.
+- **Langkah 3 (`/admin/verify` — Identitas Sekunder):**
+  - Jika **Authenticator App (TOTP RFC 6238)** aktif, masukkan kode 6 digit dari Google Authenticator / Authy (QR Code SVG murni via `bacon/bacon-qr-code`, tanpa `imagick`).
+  - Jika TOTP belum aktif, masukkan **Security PIN 6 digit** (nilai awal dari `ADMIN_SECURITY_PIN` di `.env`, default lokal `202601` dengan banner peringatan di Dashboard agar segera diganti).
+  - Tersedia opsi **Recovery Code** sekali pakai (8 kode dibuat otomatis saat aktivasi TOTP).
+- **Manajemen Keamanan:** Kelola mode `2FA`/`3FA`, ubah Security PIN, dan aktifkan/nonaktifkan TOTP di tab **Keamanan & MFA** pada Admin Dashboard (`/admin`).
+- **Perintah Reset Darurat (Lokal):**
+  ```bash
+  php artisan admin:reset-mfa
+  # atau spesifik email:
+  php artisan admin:reset-mfa --email=faddelsentosa@gmail.com
+  ```
+
+#### Fadel AI Assistant Bersuara (Web Speech API)
+- **Text-to-Speech (TTS):** Tombol **Auto-Suara** di header chat, tombol **Putar / Hentikan Suara** di setiap balasan AI, pembersih markdown otomatis, pemilihan suara `id-ID`, serta animasi equalizer saat AI berbicara (tanpa API berbayar).
+- **Speech-to-Text (STT):** Tombol **Mikrofon** (`id-ID`) untuk mendikte pertanyaan langsung ke input chat dengan fallback aman jika browser tidak mendukung `SpeechRecognition`.
+
+---
+
 ## Verifikasi & Pengujian
 
 ```bash

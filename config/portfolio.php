@@ -5,6 +5,7 @@ return [
         'name' => env('ADMIN_NAME', 'Muhammad Fadel Sentosa'),
         'email' => env('ADMIN_EMAIL', 'faddelsentosa@gmail.com'),
         'password' => env('ADMIN_PASSWORD', 'FadelAdmin2026!'),
+        'security_pin' => env('ADMIN_SECURITY_PIN', '202601'),
     ],
     'owner' => [
         'name' => 'Muhammad Fadel Sentosa',

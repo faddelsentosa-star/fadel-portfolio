@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Head } from '@inertiajs/react';
+import { motion } from 'framer-motion';
 import {
     ArcElement,
     BarElement,
@@ -16,6 +17,8 @@ import {
 } from 'chart.js';
 import { Bar, Line, Radar } from 'react-chartjs-2';
 import { Activity, Clock, FolderCheck, Layers, TrendingUp } from 'lucide-react';
+import { AnimatedCounter } from '@/Components/AnimatedCounter';
+import { ScrollReveal } from '@/Components/ScrollReveal';
 import { SpotlightCard } from '@/Components/SpotlightCard';
 
 ChartJS.register(
@@ -75,31 +78,6 @@ const TREND_SERIES: Record<
         backgroundColor: 'rgba(52, 211, 153, 0.15)',
     },
 };
-
-function CountUpNumber({ target, suffix = '' }: { target: number; suffix?: string }) {
-    const [val, setVal] = useState(0);
-
-    useEffect(() => {
-        const duration = 900;
-        const start = performance.now();
-        let raf = 0;
-        const step = (now: number) => {
-            const p = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - p, 3);
-            setVal(Math.round(target * eased));
-            if (p < 1) raf = window.requestAnimationFrame(step);
-        };
-        raf = window.requestAnimationFrame(step);
-        return () => window.cancelAnimationFrame(raf);
-    }, [target]);
-
-    return (
-        <span className="tabular-nums">
-            {val.toLocaleString('id-ID')}
-            {suffix}
-        </span>
-    );
-}
 
 export default function Progress({ projectCount }: ProgressProps) {
     const [trendFilter, setTrendFilter] = useState<TrendFilter>('Semua');
@@ -284,54 +262,63 @@ export default function Progress({ projectCount }: ProgressProps) {
                     </span>
                 </div>
 
-                {/* 4 KPI Cards with Count-Up */}
+                {/* 4 KPI Cards with Animated Count-Up */}
                 <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 sm:gap-5">
-                    <SpotlightCard accent="cyan" className="p-5 sm:p-6">
-                        <div className="mb-2 flex items-center justify-between text-cyan-300">
-                            <span className="font-mono text-[10px] uppercase tracking-wider">Total Proyek</span>
-                            <FolderCheck className="h-4 w-4" />
-                        </div>
-                        <p className="font-display text-3xl font-bold text-white sm:text-4xl">
-                            <CountUpNumber target={projectCount} suffix="+" />
-                        </p>
-                        <p className="mt-1 font-mono text-[11px] text-slate-400">Web, 3D &amp; Otomasi</p>
-                    </SpotlightCard>
+                    <ScrollReveal delay={0.02}>
+                        <SpotlightCard accent="cyan" className="h-full p-5 sm:p-6 transition-transform duration-300 hover:-translate-y-1">
+                            <div className="mb-2 flex items-center justify-between text-cyan-300">
+                                <span className="font-mono text-[10px] uppercase tracking-wider">Total Proyek</span>
+                                <FolderCheck className="h-4 w-4" />
+                            </div>
+                            <p className="font-display text-3xl font-bold text-white sm:text-4xl">
+                                <AnimatedCounter target={projectCount} suffix="+" />
+                            </p>
+                            <p className="mt-1 font-mono text-[11px] text-slate-400">Web, 3D &amp; Otomasi</p>
+                        </SpotlightCard>
+                    </ScrollReveal>
 
-                    <SpotlightCard accent="violet" className="p-5 sm:p-6">
-                        <div className="mb-2 flex items-center justify-between text-violet-300">
-                            <span className="font-mono text-[10px] uppercase tracking-wider">Tech Stack</span>
-                            <Layers className="h-4 w-4" />
-                        </div>
-                        <p className="font-display text-3xl font-bold text-white sm:text-4xl">
-                            <CountUpNumber target={17} suffix="+" />
-                        </p>
-                        <p className="mt-1 font-mono text-[11px] text-slate-400">Tools &amp; Frameworks</p>
-                    </SpotlightCard>
+                    <ScrollReveal delay={0.07}>
+                        <SpotlightCard accent="violet" className="h-full p-5 sm:p-6 transition-transform duration-300 hover:-translate-y-1">
+                            <div className="mb-2 flex items-center justify-between text-violet-300">
+                                <span className="font-mono text-[10px] uppercase tracking-wider">Tech Stack</span>
+                                <Layers className="h-4 w-4" />
+                            </div>
+                            <p className="font-display text-3xl font-bold text-white sm:text-4xl">
+                                <AnimatedCounter target={17} suffix="+" />
+                            </p>
+                            <p className="mt-1 font-mono text-[11px] text-slate-400">Tools &amp; Frameworks</p>
+                        </SpotlightCard>
+                    </ScrollReveal>
 
-                    <SpotlightCard accent="emerald" className="p-5 sm:p-6">
-                        <div className="mb-2 flex items-center justify-between text-emerald-300">
-                            <span className="font-mono text-[10px] uppercase tracking-wider">Jam Ngoding</span>
-                            <Clock className="h-4 w-4" />
-                        </div>
-                        <p className="font-display text-3xl font-bold text-white sm:text-4xl">
-                            <CountUpNumber target={1480} suffix="+" />
-                        </p>
-                        <p className="mt-1 font-mono text-[11px] text-emerald-400">Eksplorasi &amp; Praktik</p>
-                    </SpotlightCard>
+                    <ScrollReveal delay={0.12}>
+                        <SpotlightCard accent="emerald" className="h-full p-5 sm:p-6 transition-transform duration-300 hover:-translate-y-1">
+                            <div className="mb-2 flex items-center justify-between text-emerald-300">
+                                <span className="font-mono text-[10px] uppercase tracking-wider">Jam Ngoding</span>
+                                <Clock className="h-4 w-4" />
+                            </div>
+                            <p className="font-display text-3xl font-bold text-white sm:text-4xl">
+                                <AnimatedCounter target={1480} suffix="+" />
+                            </p>
+                            <p className="mt-1 font-mono text-[11px] text-emerald-400">Eksplorasi &amp; Praktik</p>
+                        </SpotlightCard>
+                    </ScrollReveal>
 
-                    <SpotlightCard accent="amber" className="p-5 sm:p-6">
-                        <div className="mb-2 flex items-center justify-between text-amber-300">
-                            <span className="font-mono text-[10px] uppercase tracking-wider">Tahun Progres</span>
-                            <TrendingUp className="h-4 w-4" />
-                        </div>
-                        <p className="font-display text-3xl font-bold text-white sm:text-4xl">
-                            <CountUpNumber target={3} suffix=" Thn" />
-                        </p>
-                        <p className="mt-1 font-mono text-[11px] text-amber-300">2024 → 2026</p>
-                    </SpotlightCard>
+                    <ScrollReveal delay={0.17}>
+                        <SpotlightCard accent="amber" className="h-full p-5 sm:p-6 transition-transform duration-300 hover:-translate-y-1">
+                            <div className="mb-2 flex items-center justify-between text-amber-300">
+                                <span className="font-mono text-[10px] uppercase tracking-wider">Tahun Progres</span>
+                                <TrendingUp className="h-4 w-4" />
+                            </div>
+                            <p className="font-display text-3xl font-bold text-white sm:text-4xl">
+                                <AnimatedCounter target={3} suffix=" Thn" />
+                            </p>
+                            <p className="mt-1 font-mono text-[11px] text-amber-300">2024 → 2026</p>
+                        </SpotlightCard>
+                    </ScrollReveal>
                 </div>
 
                 {/* Main Line/Area Chart */}
+                <ScrollReveal>
                 <section className="glass-panel rounded-2xl p-6 sm:p-7 space-y-5">
                     <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
                         <div>
@@ -344,20 +331,30 @@ export default function Progress({ projectCount }: ProgressProps) {
                         </div>
 
                         <div className="flex flex-wrap gap-2">
-                            {(['Semua', 'Coding & Web', '3D & Desain', 'AI & Sistem'] as TrendFilter[]).map((tab) => (
-                                <button
-                                    key={tab}
-                                    type="button"
-                                    onClick={() => setTrendFilter(tab)}
-                                    className={`rounded-lg px-3.5 py-1.5 font-mono text-xs transition-all ${
-                                        trendFilter === tab
-                                            ? 'bg-cyan-400 font-bold text-slate-950'
-                                            : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]'
-                                    }`}
-                                >
-                                    {tab}
-                                </button>
-                            ))}
+                            {(['Semua', 'Coding & Web', '3D & Desain', 'AI & Sistem'] as TrendFilter[]).map((tab) => {
+                                const active = trendFilter === tab;
+                                return (
+                                    <button
+                                        key={tab}
+                                        type="button"
+                                        onClick={() => setTrendFilter(tab)}
+                                        className={`relative rounded-lg px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                                            active
+                                                ? 'font-bold text-slate-950'
+                                                : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/[0.08]'
+                                        }`}
+                                    >
+                                        {active && (
+                                            <motion.span
+                                                layoutId="progressTrendPill"
+                                                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                                                className="absolute inset-0 -z-10 rounded-lg bg-cyan-400 shadow-[0_0_16px_rgba(34,211,238,0.3)]"
+                                            />
+                                        )}
+                                        {tab}
+                                    </button>
+                                );
+                            })}
                         </div>
                     </div>
 
@@ -365,45 +362,51 @@ export default function Progress({ projectCount }: ProgressProps) {
                         <Line data={lineData} options={lineOptions} />
                     </div>
                 </section>
+                </ScrollReveal>
 
                 {/* Radar & Bar Charts */}
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                    <section className="glass-panel rounded-2xl p-6 sm:p-7 lg:col-span-5 space-y-4">
-                        <div>
-                            <h2 className="font-display text-lg font-bold text-white">
-                                Keseimbangan Kompetensi
-                            </h2>
-                            <p className="text-xs text-slate-400">
-                                Backend, Frontend, UI/UX, 3D Modeling, Automation &amp; System Analysis.
-                            </p>
-                        </div>
-                        <div className="relative h-[300px] w-full">
-                            <Radar data={radarData} options={radarOptions} />
-                        </div>
-                    </section>
+                    <ScrollReveal delay={0.04} className="lg:col-span-5">
+                        <section className="glass-panel h-full rounded-2xl p-6 sm:p-7 space-y-4">
+                            <div>
+                                <h2 className="font-display text-lg font-bold text-white">
+                                    Keseimbangan Kompetensi
+                                </h2>
+                                <p className="text-xs text-slate-400">
+                                    Backend, Frontend, UI/UX, 3D Modeling, Automation &amp; System Analysis.
+                                </p>
+                            </div>
+                            <div className="relative h-[300px] w-full">
+                                <Radar data={radarData} options={radarOptions} />
+                            </div>
+                        </section>
+                    </ScrollReveal>
 
-                    <section className="glass-panel rounded-2xl p-6 sm:p-7 lg:col-span-7 space-y-4">
-                        <div>
-                            <h2 className="font-display text-lg font-bold text-white">
-                                Output Proyek per Kuartal
-                            </h2>
-                            <p className="text-xs text-slate-400">
-                                Pertumbuhan jumlah modul, eksperimen, dan jam praktik tiap kuartal (2025–2026).
-                            </p>
-                        </div>
-                        <div className="relative h-[300px] w-full">
-                            <Bar data={barData} options={barOptions} />
-                        </div>
-                    </section>
+                    <ScrollReveal delay={0.1} className="lg:col-span-7">
+                        <section className="glass-panel h-full rounded-2xl p-6 sm:p-7 space-y-4">
+                            <div>
+                                <h2 className="font-display text-lg font-bold text-white">
+                                    Output Proyek per Kuartal
+                                </h2>
+                                <p className="text-xs text-slate-400">
+                                    Pertumbuhan jumlah modul, eksperimen, dan jam praktik tiap kuartal (2025–2026).
+                                </p>
+                            </div>
+                            <div className="relative h-[300px] w-full">
+                                <Bar data={barData} options={barOptions} />
+                            </div>
+                        </section>
+                    </ScrollReveal>
                 </div>
 
                 {/* Growth Roadmap */}
+                <ScrollReveal>
                 <section className="space-y-4">
                     <h2 className="font-display text-2xl font-bold text-white">
                         Growth Roadmap — Target Berikutnya
                     </h2>
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-                        <SpotlightCard accent="amber" className="p-6 space-y-2.5">
+                        <SpotlightCard accent="amber" className="p-6 space-y-2.5 transition-transform duration-300 hover:-translate-y-1">
                             <span className="inline-block rounded-lg border border-amber-400/30 bg-amber-500/15 px-2.5 py-1 font-mono text-[10px] text-amber-300">
                                 Target Bahasa
                             </span>
@@ -415,7 +418,7 @@ export default function Progress({ projectCount }: ProgressProps) {
                             </p>
                         </SpotlightCard>
 
-                        <SpotlightCard accent="cyan" className="p-6 space-y-2.5">
+                        <SpotlightCard accent="cyan" className="p-6 space-y-2.5 transition-transform duration-300 hover:-translate-y-1">
                             <span className="inline-block rounded-lg border border-cyan-400/30 bg-cyan-500/15 px-2.5 py-1 font-mono text-[10px] text-cyan-300">
                                 Target Engineering
                             </span>
@@ -427,7 +430,7 @@ export default function Progress({ projectCount }: ProgressProps) {
                             </p>
                         </SpotlightCard>
 
-                        <SpotlightCard accent="violet" className="p-6 space-y-2.5">
+                        <SpotlightCard accent="violet" className="p-6 space-y-2.5 transition-transform duration-300 hover:-translate-y-1">
                             <span className="inline-block rounded-lg border border-violet-400/30 bg-violet-500/15 px-2.5 py-1 font-mono text-[10px] text-violet-300">
                                 Target Riset
                             </span>
@@ -440,6 +443,7 @@ export default function Progress({ projectCount }: ProgressProps) {
                         </SpotlightCard>
                     </div>
                 </section>
+                </ScrollReveal>
             </div>
         </>
     );

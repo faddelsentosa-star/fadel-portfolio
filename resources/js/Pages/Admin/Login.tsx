@@ -39,8 +39,12 @@ export default function AdminLogin() {
                             Admin Mini-Dashboard
                         </h1>
                         <p className="text-xs text-slate-400">
-                            Login dengan sesi Laravel untuk mengelola daftar proyek dan membaca pesan masuk.
+                            Login dengan proteksi verifikasi bertahap (2FA / 3FA: Password, Email OTP, dan Security PIN / Authenticator).
                         </p>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-[10px] text-emerald-300">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            <span>Multi-Factor Protected</span>
+                        </span>
                     </div>
 
                     <div>
@@ -102,7 +106,7 @@ export default function AdminLogin() {
                         ) : (
                             <>
                                 <Lock className="h-4 w-4" />
-                                <span>Masuk ke Dashboard</span>
+                                <span>Lanjut ke Verifikasi</span>
                             </>
                         )}
                     </button>

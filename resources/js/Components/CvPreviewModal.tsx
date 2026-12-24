@@ -29,9 +29,10 @@ export const CvPreviewModal: React.FC = () => {
                     aria-label="Preview CV Muhammad Fadel Sentosa"
                 >
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.95, y: 16 }}
+                        initial={{ opacity: 0, scale: 0.94, y: 18 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.95, y: 16 }}
+                        exit={{ opacity: 0, scale: 0.94, y: 14 }}
+                        transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.85 }}
                         onClick={(e) => e.stopPropagation()}
                         className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#0A0F1D] shadow-2xl"
                     >

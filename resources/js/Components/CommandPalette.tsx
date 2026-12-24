@@ -126,10 +126,10 @@ export const CommandPalette: React.FC = () => {
                     aria-label="Command Palette"
                 >
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.96, y: -12 }}
+                        initial={{ opacity: 0, scale: 0.94, y: -14 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.96, y: -12 }}
-                        transition={{ duration: 0.2 }}
+                        exit={{ opacity: 0, scale: 0.94, y: -12 }}
+                        transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.85 }}
                         onClick={(e) => e.stopPropagation()}
                         className="w-full max-w-xl overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#0A0F1D]/95 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.9),0_0_30px_-10px_rgba(34,211,238,0.25)] backdrop-blur-2xl"
                     >

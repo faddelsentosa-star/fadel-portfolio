@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Head, useForm, usePage } from '@inertiajs/react';
+import { motion } from 'framer-motion';
 import {
     Check,
     Copy,
@@ -11,6 +12,7 @@ import {
     Send,
 } from 'lucide-react';
 import { GithubIcon, InstagramIcon } from '@/Components/BrandIcons';
+import { ScrollReveal } from '@/Components/ScrollReveal';
 import { SpotlightCard } from '@/Components/SpotlightCard';
 import { useUi } from '@/Contexts/UiContext';
 import type { SharedPageProps } from '@/types/portfolio';
@@ -63,7 +65,7 @@ export default function Contact() {
             <Head title="Kontak" />
 
             <div className="mx-auto max-w-7xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
-                <div className="space-y-2">
+                <ScrollReveal className="space-y-2">
                     <span className="font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">
                         Hubungi Saya
                     </span>
@@ -73,11 +75,11 @@ export default function Contact() {
                     <p className="max-w-2xl text-sm text-slate-400 sm:text-base">
                         Pesan dari formulir ini divalidasi oleh Laravel Controller dan disimpan langsung ke tabel `contact_messages` di database MySQL.
                     </p>
-                </div>
+                </ScrollReveal>
 
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                     {/* Direct Contact Cards */}
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+                    <ScrollReveal delay={0.05} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
                         <SpotlightCard accent="cyan" className="p-5">
                             <div className="flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-3.5 min-w-0">
@@ -169,10 +171,10 @@ export default function Contact() {
                                 </div>
                             </div>
                         </SpotlightCard>
-                    </div>
+                    </ScrollReveal>
 
                     {/* Full Contact Form */}
-                    <div className="lg:col-span-7">
+                    <ScrollReveal delay={0.1} className="lg:col-span-7">
                         <form
                             onSubmit={handleSubmit}
                             className="glass-panel rounded-2xl p-6 sm:p-8 space-y-5"
@@ -267,10 +269,12 @@ export default function Contact() {
                                 )}
                             </div>
 
-                            <button
+                            <motion.button
                                 type="submit"
+                                whileHover={{ scale: 1.02 }}
+                                whileTap={{ scale: 0.96 }}
                                 disabled={processing}
-                                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-7 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_22px_rgba(34,211,238,0.28)] transition-all hover:opacity-95 active:scale-[0.98] disabled:opacity-60 sm:w-auto"
+                                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-7 py-3.5 text-sm font-bold text-slate-950 shadow-[0_0_22px_rgba(34,211,238,0.28)] transition-opacity hover:opacity-95 disabled:opacity-60 sm:w-auto"
                             >
                                 {processing ? (
                                     <>
@@ -283,9 +287,9 @@ export default function Contact() {
                                         <Send className="h-4 w-4" />
                                     </>
                                 )}
-                            </button>
+                            </motion.button>
                         </form>
-                    </div>
+                    </ScrollReveal>
                 </div>
             </div>
         </>

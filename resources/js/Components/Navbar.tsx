@@ -193,12 +193,19 @@ export const Navbar: React.FC = () => {
                                             <Link
                                                 key={item.href}
                                                 href={item.href}
-                                                className={`flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                                                className={`relative flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                                                     active
-                                                        ? 'border border-cyan-400/35 bg-cyan-500/15 text-cyan-200'
+                                                        ? 'text-cyan-200'
                                                         : 'text-slate-300 hover:bg-white/[0.05]'
                                                 }`}
                                             >
+                                                {active && (
+                                                    <motion.span
+                                                        layoutId="activeMobileNavIndicator"
+                                                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                                                        className="absolute inset-0 -z-10 rounded-xl border border-cyan-400/35 bg-cyan-500/15 shadow-[0_0_16px_rgba(34,211,238,0.18)]"
+                                                    />
+                                                )}
                                                 <Icon className="h-4 w-4" />
                                                 <span>{item.label}</span>
                                             </Link>

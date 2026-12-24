@@ -38,10 +38,10 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                     aria-label={project.title}
                 >
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.94, y: 18 }}
+                        initial={{ opacity: 0, scale: 0.93, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.94, y: 18 }}
-                        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                        exit={{ opacity: 0, scale: 0.94, y: 14 }}
+                        transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.85 }}
                         onClick={(e) => e.stopPropagation()}
                         className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl border border-cyan-400/30 bg-[#0A0F1D]/98 p-5 sm:p-8 shadow-2xl space-y-6"
                     >
